@@ -1,0 +1,37 @@
+# Win+V Clipboard — Build & Distribution Guide
+
+## Export .app tanpa Apple Developer Program
+
+1. Buka project di Xcode
+2. Ubah Build Configuration ke Release:
+   - Menu → Product → Scheme → Edit Scheme...
+   - Tab **Run** → Build Configuration → **Release** → Close
+3. Pastikan toolbar menunjukkan **"My Mac"** dan **"Any Mac"**
+4. Product → Build (Cmd+B)
+5. Setelah build sukses, salin .app ke Applications:
+
+```bash
+cp -R ~/Library/Developer/Xcode/DerivedData/"Win+V Clipboard-"*/Build/Products/Release/"Win+V Clipboard.app" /Applications/
+```
+
+## Membuka .app yang diblokir macOS (pertama kali)
+
+macOS memblokir app yang tidak notaris. Cara bypass:
+
+- **System Settings → Privacy & Security** → klik **"Open Anyway"**
+- Atau: klik kanan `.app` → **Open** → klik **Open** di dialog konfirmasi
+
+## Catatan Penting
+
+- Personal Team (gratis) = certificate hanya valid **7 hari**, setelah itu harus build ulang
+- Untuk distribusi tanpa warning Gatekeeper dan tanpa expired 7 hari, perlu Apple Developer Program ($99/tahun)
+- Jika ingin distribute ke orang lain tanpa Developer Program, compress `.app` ke `.zip` dan berikan panduan "Open Anyway" di atas
+
+## Build dengan Archive (butuh Apple Developer Program)
+
+Jika sudah punya Apple Developer Program:
+
+1. Pastikan **Signing & Capabilities** → Team sudah diisi
+2. Product → Clean Build Folder (Cmd+Shift+K)
+3. Product → Archive
+4. Organizer → Distribute App → Copy App / Direct Distribution

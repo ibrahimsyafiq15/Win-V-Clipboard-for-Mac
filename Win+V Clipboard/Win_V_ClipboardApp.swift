@@ -1,17 +1,32 @@
-//
-//  Win_V_ClipboardApp.swift
-//  Win+V Clipboard
-//
-//  Created by Fathiyah Azzahra on 05/04/26.
-//
-
 import SwiftUI
 
 @main
 struct Win_V_ClipboardApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    @Environment(\.openSettings) private var openSettings
+
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        MenuBarExtra("Win+V Clipboard", systemImage: "clipboard") {
+            ClipboardHistoryView(
+                manager: ClipboardManager.shared,
+                settings: SettingsManager.shared,
+                onSelect: { item in
+                    ClipboardManager.shared.copyToClipboard(item)
+                },
+                onSettings: {
+                    openSettings()
+                }
+            )
+        }
+        .menuBarExtraStyle(.window)
+
+        Settings {
+            SettingsView(settings: SettingsManager.shared) {
+                appDelegate.hotkeyManager?.updateShortcut(
+                    modifiers: SettingsManager.shared.shortcutModifiers,
+                    keyCode: SettingsManager.shared.shortcutKeyCode
+                )
+            }
         }
     }
 }

@@ -1,24 +1,19 @@
-//
-//  ContentView.swift
-//  Win+V Clipboard
-//
-//  Created by Fathiyah Azzahra on 05/04/26.
-//
-
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+    @ObservedObject var manager = ClipboardManager.shared
+    @ObservedObject var settings = SettingsManager.shared
 
-#Preview {
-    ContentView()
+    var body: some View {
+        ClipboardHistoryView(
+            manager: manager,
+            settings: settings,
+            onSelect: { item in
+                manager.copyToClipboard(item)
+            },
+            onSettings: {
+                NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+            }
+        )
+    }
 }
